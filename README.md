@@ -7,6 +7,21 @@ A self-hosted bulk WhatsApp messaging tool. Admin uploads an Excel file of conta
 
 ---
 
+## ⚠️ Disclaimer — read before using
+
+**This project is provided for educational and research purposes only. Use it at your own risk.**
+
+- **Not affiliated with WhatsApp / Meta.** WhatsApp, WhatsApp Web, and all related marks are trademarks of Meta Platforms, Inc. This project is an independent tool built on the unofficial [Baileys](https://github.com/WhiskeySockets/Baileys) library and is **not endorsed by, sponsored by, or affiliated with WhatsApp or Meta** in any way.
+- **Violates WhatsApp's Terms of Service.** Sending unsolicited bulk or automated messages is a direct violation of the [WhatsApp Terms of Service](https://www.whatsapp.com/legal/terms-of-service) and the [Business Messaging Policy](https://www.whatsapp.com/legal/business-policy). Officially, automated/bulk messaging is only permitted through the paid **WhatsApp Business API**.
+- **Your number can — and likely will — get banned.** WhatsApp actively detects bulk-sending patterns. **Expect any number used with this tool to be temporarily or permanently banned**, lose its history, and become unusable for personal communication. Never use your primary number. Use a dedicated, disposable number you can afford to lose.
+- **Legal risk is on you.** Sending unsolicited commercial messages may violate spam, telemarketing, and data-protection laws in your jurisdiction — including but not limited to GDPR (EU), CAN-SPAM (US), TCPA (US), CASL (Canada), PECR (UK), the DPDP Act (India), and similar laws elsewhere. Penalties can be significant. **You are solely responsible** for ensuring you have a lawful basis (e.g. prior explicit consent / opt-in) to message every recipient.
+- **No warranty.** This software is provided "AS IS", without warranty of any kind, express or implied. The authors and contributors accept **no liability** for any damages, account bans, financial loss, legal action, or any other consequence arising from use of this software.
+- **Don't be a jerk.** Even when it's legal, spamming people is rude. Only message contacts who have genuinely asked to hear from you.
+
+By cloning, building, or running this software, you acknowledge that you have read and understood this disclaimer and accept full responsibility for how you use it.
+
+---
+
 ## Features
 
 - **Multi-device** — connect any number of WhatsApp accounts via QR code.
@@ -142,7 +157,9 @@ Because phase 2 (post-reply) is claimed before phase 1, a wave of replies is dra
 
 - `auth_state/` contains your WhatsApp session credentials. **Never commit it** (it's in `.gitignore`).
 - `.env` contains the JWT secret and admin password. **Never commit it**.
-- WhatsApp can ban numbers that send unsolicited bulk messages. Use sensible delays, keep `maxPerHour` low (≤ 80 is the default for a reason), and only message contacts who expect to hear from you.
+- **Ban risk is real.** WhatsApp can — and routinely does — ban numbers that send bulk or automated messages, regardless of pacing. The randomized delays, per-hour caps, and reply-gated phase 2 in this tool reduce the obvious footprint but **do not make sending safe or compliant**. Treat every connected number as disposable.
+- Keep `maxPerHour` low (≤ 80 is the default for a reason), keep delays generous, and only message contacts who have explicitly opted in to hear from you.
+- If you need to send bulk messages legitimately and at scale, use the official **[WhatsApp Business Platform / Cloud API](https://developers.facebook.com/docs/whatsapp/cloud-api)** instead. That's what it's for.
 
 ---
 
@@ -170,4 +187,6 @@ Because phase 2 (post-reply) is claimed before phase 1, a wave of replies is dra
 
 ## License
 
-Private / internal use.
+Released for educational and research purposes. The source is public so others can learn from it; **use of the software to send messages is entirely at your own risk and responsibility** — see the disclaimer at the top of this README.
+
+The authors and contributors provide this software "AS IS", without warranty of any kind, and accept no liability for any consequence of its use, including but not limited to account bans, legal action, or financial loss.
